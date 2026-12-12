@@ -14,7 +14,7 @@ L = 0.250
 a = L/np.sqrt(2)
 
 # rotor axial moment of inertia
-Jr = 7.47e-5 # kg m^2 (estimated)
+Jr = 7.0e-5 # kg m^2 (estimated)
 
 # aerodynamic coefficients
 kf = 1.230e-5 # thrust

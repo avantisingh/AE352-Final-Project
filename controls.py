@@ -25,7 +25,7 @@ def position_control(state, desired_position, desired_velocity,
     velocity_error = desired_velocity - state[3:6]
 
     Kp = np.array([2.5, 2.5, 5.0])
-    Kd = np.array([2.0, 2.0, 3.0])
+    Kd = np.array([3.2, 3.2, 3.0])   # ~critically damped horizontal (Kd = 2*sqrt(Kp))
 
     return desired_acceleration + Kp * position_error + Kd * velocity_error
 
@@ -93,9 +93,10 @@ def attitude_control(state, desired_roll, desired_pitch, desired_yaw):
 
     angular_velocity = np.array([p, q, r])
 
-    # nitial PD gains (to be tuned)
-    Kp = np.array([60.0, 60.0, 30.0])
-    Kd = np.array([12.0, 12.0, 6.0])
+    # attitude PD gains
+    # roll/pitch loop ~10x faster than position loop so tilt tracks the command
+    Kp = np.array([300.0, 300.0, 30.0])
+    Kd = np.array([34.0, 34.0, 6.0])
 
     angular_acceleration_command = (
         Kp * attitude_error
@@ -177,7 +178,6 @@ def calculate_motor_torques(state, desired_rotor_speeds):
     speed_error = desired_rotor_speeds - current_omega
 
     # rotor speed controller gain
-    # initial tuning value: 10 per second
     K_omega = 200.0
 
     # desired rotor acceleration
